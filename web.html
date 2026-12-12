@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr" style="--ligne: #d81f18; --sur: #ffffff">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Web | Comment marche Internet ?</title>
+<meta name="description" content="URL, HTTP et HTML : comment une page web arrive dans le navigateur.">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="barre">
+    <a class="logo" href="index.html">Comment marche Internet ?</a>
+    <nav aria-label="Menu">
+      <a href="index.html">Accueil</a>
+      <a href="cables.html">Les câbles</a>
+      <a href="adresses.html">Adresses IP</a>
+      <a href="paquets.html">Les paquets</a>
+      <a href="web.html" aria-current="page">Le Web</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="sources.html">Sources</a>
+    </nav>
+    <button class="theme" id="theme" type="button">Mode sombre</button>
+  </div>
+</header>
+<section class="titre">
+  <div class="contenu">
+    <h1>Le Web, une application d'Internet</h1>
+    <p>Le Web, ce sont les pages que tu ouvres dans ton navigateur. Il a été inventé en 1989 au CERN par Tim Berners-Lee, et repose sur trois idées simples : l'URL, HTTP et HTML.</p>
+  </div>
+</section>
+<main class="contenu">
+  <h2>Les trois briques du Web</h2>
+  <div class="deux">
+    <div class="carte"><h3>L'URL : l'adresse d'une page</h3><p>Elle indique où se trouve une page précise sur Internet, par exemple <code>https://fr.wikipedia.org/wiki/Internet</code>.</p></div>
+    <div class="carte"><h3>HTTP : la façon de demander la page</h3><p>C'est le protocole qui permet au navigateur de demander une page et au serveur de la lui envoyer. Avec <strong>HTTPS</strong>, les échanges sont chiffrés, donc protégés.</p></div>
+    <div class="carte"><h3>HTML : le langage de la page</h3><p>C'est le langage qui décrit le contenu d'une page : les titres, les paragraphes, les images et les liens. Ce site est écrit en HTML !</p></div>
+  </div>
+
+  <h3>Décomposer une URL</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Partie</th><th>Exemple</th><th>Rôle</th></tr></thead>
+      <tbody>
+        <tr><td>Protocole</td><td><code>https://</code></td><td>La façon de communiquer avec le serveur</td></tr>
+        <tr><td>Nom de domaine</td><td><code>fr.wikipedia.org</code></td><td>Le serveur à contacter (traduit en adresse IP par le DNS)</td></tr>
+        <tr><td>Chemin</td><td><code>/wiki/Internet</code></td><td>La page demandée sur ce serveur</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="outil">
+    <h3>Outil : décode une URL</h3>
+    <label for="url-entree">Colle ou tape une URL</label>
+    <input id="url-entree" value="https://fr.wikipedia.org/wiki/Internet#Histoire" autocomplete="off" spellcheck="false" autocapitalize="none">
+    <div class="parties" id="url-parties" aria-live="polite"></div>
+    <p>Essaie avec l'adresse d'un site que tu connais. Les paramètres (après le ?) et l'ancre (après le #) sont facultatifs.</p>
+  </div>
+
+  <h2>Ce qui se passe quand tu ouvres une page</h2>
+  <figure class="schema">
+    <svg viewBox="0 0 1000 300" role="img" aria-label="Le navigateur envoie une requête HTTP au serveur, qui répond avec la page HTML">
+      <defs><marker id="fr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e6261f"/></marker></defs>
+      <g stroke="#14171c" stroke-width="4" fill="#fff">
+        <rect x="30" y="80" width="230" height="140" rx="16"/>
+        <rect x="740" y="80" width="230" height="140" rx="16"/>
+      </g>
+      <g class="noir" font-size="20" font-weight="700" text-anchor="middle">
+        <text x="145" y="140">Navigateur</text><text x="145" y="168" font-weight="400" font-size="16">(le client)</text>
+        <text x="855" y="140">Serveur web</text><text x="855" y="168" font-weight="400" font-size="16">(stocke les pages)</text>
+      </g>
+      <g stroke="#e6261f" stroke-width="5" fill="none" marker-end="url(#fr)">
+        <path d="M265 115 H732"/>
+        <path d="M735 190 H268"/>
+      </g>
+      <g font-size="17" text-anchor="middle">
+        <text x="500" y="100">1. Requête HTTP : « GET /wiki/Internet »</text>
+        <text x="500" y="230">2. Réponse : « 200 OK » + le code HTML de la page</text>
+        <text x="500" y="275" font-size="15" opacity=".8">3. Le navigateur lit le HTML et affiche la page</text>
+      </g>
+    </svg>
+    <figcaption>Le modèle client-serveur : le navigateur demande, le serveur répond. Si la page n'existe pas, le serveur répond « 404 ».</figcaption>
+  </figure>
+  <ol>
+    <li>Tu tapes une URL ou tu cliques sur un lien.</li>
+    <li>Le DNS donne l'adresse IP du serveur (voir <a href="adresses.html">Adresses IP</a>).</li>
+    <li>Le navigateur envoie une requête HTTP au serveur. Elle voyage en paquets grâce à TCP/IP (voir <a href="paquets.html">Paquets</a>).</li>
+    <li>Le serveur renvoie la page en HTML, avec un code : <strong>200</strong> si tout va bien, <strong>404</strong> si la page est introuvable.</li>
+    <li>Le navigateur affiche la page.</li>
+  </ol>
+
+  <h2>À toi d'écrire une page web</h2>
+  <div class="outil">
+    <h3>Mini-éditeur HTML</h3>
+    <p>Modifie le code : la page se met à jour toute seule. Les mots entre &lt; et &gt; sont des <strong>balises</strong>.</p>
+    <div class="editeur">
+      <div><label for="html-code">Ton code HTML</label><textarea id="html-code" spellcheck="false" autocapitalize="none" autocomplete="off"></textarea></div>
+      <div><p class="etiquette">Ce que le navigateur affiche</p><iframe id="html-rendu" sandbox="" title="Résultat de ton code HTML"></iframe></div>
+    </div>
+    <p><b>Défis :</b></p>
+    <ul class="defis" id="html-defis"></ul>
+    <button class="bouton second" id="html-reset" type="button">Remettre l'exemple</button>
+  </div>
+
+  <h2>Et le pair-à-pair ?</h2>
+  <p>Sur le Web, il y a un serveur central qui stocke les pages. Dans un réseau <strong>pair-à-pair</strong> (<em>peer-to-peer</em>), il n'y a pas de serveur central : chaque ordinateur partage directement des morceaux de fichiers avec les autres.</p>
+  <div class="deux">
+    <div class="carte"><h3>L'intérêt</h3><p>Plus il y a d'utilisateurs, plus le partage est rapide, et il n'y a pas un seul serveur qui risque d'être surchargé. On s'en sert par exemple pour distribuer des logiciels libres ou des mises à jour.</p></div>
+    <div class="carte"><h3>Les usages illicites</h3><p>Il est aussi utilisé pour partager des films, de la musique ou des jeux sans l'accord de leurs auteurs, ce qui est illégal.</p></div>
+  </div>
+
+  <h2>Un peu d'histoire</h2>
+  <ul class="frise">
+    <li><b>Mars 1989</b>Tim Berners-Lee, au CERN, propose un système pour partager des documents entre chercheurs.</li>
+    <li><b>Fin 1990</b>Le premier serveur web et le premier navigateur fonctionnent. Le premier site, info.cern.ch, présente le projet World Wide Web.</li>
+    <li><b>30 avril 1993</b>Le CERN rend le logiciel du Web libre et gratuit pour tout le monde. Le Web se répand alors très vite.</li>
+  </ul>
+  <p>Maintenant, teste-toi avec le <a href="quiz.html">quiz</a>.</p>
+</main>
+<footer><div class="contenu">Projet SNT, classe de seconde, 2026-2027. Site écrit en HTML, CSS et JavaScript. <a href="sources.html">Voir les sources</a>.</div></footer>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr" style="--ligne: #ffb400; --sur: #14171c">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les paquets et les routeurs | Comment marche Internet ?</title>
+<meta name="description" content="Comment les données sont découpées en paquets et routées, avec un simulateur de réseau.">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="barre">
+    <a class="logo" href="index.html">Comment marche Internet ?</a>
+    <nav aria-label="Menu">
+      <a href="index.html">Accueil</a>
+      <a href="cables.html">Les câbles</a>
+      <a href="adresses.html">Adresses IP</a>
+      <a href="paquets.html" aria-current="page">Les paquets</a>
+      <a href="web.html">Le Web</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="sources.html">Sources</a>
+    </nav>
+    <button class="theme" id="theme" type="button">Mode sombre</button>
+  </div>
+</header>
+<section class="titre ambre">
+  <div class="contenu">
+    <h1>Les données voyagent en paquets</h1>
+    <p>Une photo, un message ou une vidéo n'est jamais envoyé d'un seul bloc. Il est découpé en petits morceaux appelés paquets.</p>
+  </div>
+</section>
+<main class="contenu">
+  <h2>Qu'est-ce qu'un paquet ?</h2>
+  <p>Avant d'être envoyées, les données sont coupées en <strong>paquets</strong>. Chaque paquet contient deux parties :</p>
+  <div class="deux">
+    <div class="carte"><h3>L'en-tête</h3><p>Comme l'enveloppe d'une lettre : l'adresse IP de départ, l'adresse IP d'arrivée, le numéro du paquet et le nombre total de paquets.</p></div>
+    <div class="carte"><h3>Les données</h3><p>Un petit morceau du message, de la photo ou de la vidéo.</p></div>
+  </div>
+
+  <h2>Les routeurs aiguillent les paquets</h2>
+  <p>Entre ton appareil et le serveur, il y a de nombreux <strong>routeurs</strong>. Un routeur est un appareil qui relie plusieurs réseaux. Quand il reçoit un paquet, il lit l'adresse d'arrivée et l'envoie vers le routeur suivant le plus adapté. C'est le <strong>routage</strong>.</p>
+  <p>Les paquets d'un même message ne prennent pas forcément le même chemin. Ils peuvent donc arriver dans le désordre, et c'est l'ordinateur qui reçoit qui les remet dans le bon ordre grâce à leurs numéros.</p>
+
+  <figure class="schema">
+    <svg viewBox="0 0 1000 380" role="img" aria-label="Le message BONJOUR est découpé en 3 paquets qui prennent des chemins différents entre les routeurs, puis sont remis dans l'ordre à l'arrivée">
+      <g fill="none" stroke="#8a929c" stroke-width="6" stroke-linecap="round">
+        <path d="M200 190 L360 90 L620 90 L800 190"/>
+        <path d="M200 190 L360 290 L620 290 L800 190"/>
+        <path d="M360 90 L490 190 L620 290"/>
+        <path d="M360 290 L490 190 L620 90"/>
+      </g>
+      <path d="M200 190 L360 90 L620 90 L800 190" fill="none" stroke="#ffb400" stroke-width="8" stroke-dasharray="2 14" stroke-linecap="round"/>
+      <path d="M200 190 L360 290 L620 290 L800 190" fill="none" stroke="#0a5cff" stroke-width="8" stroke-dasharray="2 14" stroke-linecap="round"/>
+      <path d="M200 190 L360 290 L490 190 L620 90 L800 190" fill="none" stroke="#e6261f" stroke-width="8" stroke-dasharray="2 14" stroke-linecap="round" opacity=".8"/>
+      <g fill="#14171c">
+        <circle cx="360" cy="90" r="26"/><circle cx="620" cy="90" r="26"/>
+        <circle cx="490" cy="190" r="26"/>
+        <circle cx="360" cy="290" r="26"/><circle cx="620" cy="290" r="26"/>
+      </g>
+      <g class="blanc" font-size="16" font-weight="700" text-anchor="middle">
+        <text x="360" y="96">R1</text><text x="620" y="96">R2</text><text x="490" y="196">R3</text>
+        <text x="360" y="296">R4</text><text x="620" y="296">R5</text>
+      </g>
+      <g stroke="#14171c" stroke-width="3">
+        <rect x="20" y="150" width="180" height="80" rx="12" fill="#fff"/>
+        <rect x="800" y="150" width="180" height="80" rx="12" fill="#fff"/>
+      </g>
+      <g class="noir" font-size="18" font-weight="700" text-anchor="middle">
+        <text x="110" y="185">Départ</text><text x="110" y="210">« BONJOUR »</text>
+        <text x="890" y="185">Arrivée</text><text x="890" y="210">« BONJOUR »</text>
+      </g>
+      <g font-size="17" font-weight="700">
+        <text x="400" y="40">Paquet 1 : « BON »</text>
+        <text x="400" y="350">Paquet 2 : « JO »</text>
+        <text x="520" y="230">Paquet 3 : « UR »</text>
+      </g>
+    </svg>
+    <figcaption>Les 3 paquets du mot « BONJOUR » passent par des routeurs différents (R1 à R5). À l'arrivée, ils sont remis dans l'ordre 1, 2, 3.</figcaption>
+  </figure>
+
+  <div class="outil">
+    <h3>Simulateur : envoie ton message à travers le réseau</h3>
+    <p>Clique sur un routeur pour le mettre en panne, même pendant l'envoi, et regarde comment les paquets s'adaptent.</p>
+    <div class="reglages">
+      <div><label for="pq-message">Ton message</label><input id="pq-message" value="BONJOUR" maxlength="24" autocomplete="off"></div>
+      <div><label for="pq-taille">Taille d'un paquet</label><select id="pq-taille"><option value="2">2 caractères</option><option value="3" selected>3 caractères</option><option value="4">4 caractères</option><option value="6">6 caractères</option></select></div>
+      <div><label for="pq-perte">Paquets perdus</label><select id="pq-perte"><option value="0">Aucun</option><option value="0.25" selected>Environ 1 sur 4</option><option value="0.5">Environ 1 sur 2</option></select></div>
+      <div><label for="pq-vitesse">Vitesse</label><select id="pq-vitesse"><option value="0.5">Lente</option><option value="1" selected>Normale</option><option value="2.5">Rapide</option></select></div>
+    </div>
+    <div class="defile"><svg id="reseau" viewBox="0 0 960 400" role="group" aria-label="Réseau de 5 routeurs entre le départ et l'arrivée"></svg></div>
+    <div class="ligne-form">
+      <button class="bouton" id="paquets-envoyer" type="button">Envoyer le message</button>
+      <button class="bouton second" id="paquets-reparer" type="button">Réparer les routeurs</button>
+    </div>
+    <p class="avis" id="paquets-avis" aria-live="polite"></p>
+    <div class="paquets-liste" id="paquets-liste"></div>
+    <details><summary>Journal du réseau</summary><ol id="paquets-journal" class="journal"></ol></details>
+    <p class="note">Les carrés numérotés sont les paquets. Les petits ronds verts qui reviennent sont les accusés de réception de TCP. Les adresses affichées sont fictives, et le vrai TCP est plus complexe : il regroupe par exemple ses accusés de réception.</p>
+  </div>
+
+  <h2>Deux protocoles qui travaillent ensemble : IP et TCP</h2>
+  <p>Un <strong>protocole</strong> est un ensemble de règles que les machines respectent pour se comprendre. Internet repose sur deux protocoles principaux :</p>
+  <div class="deux">
+    <div class="carte">
+      <h3>IP : le facteur</h3>
+      <p>Le protocole <strong>IP</strong> s'occupe des <strong>adresses</strong> et de l'<strong>acheminement</strong> : il fait avancer chaque paquet de routeur en routeur jusqu'à la bonne adresse. Mais il ne vérifie pas si le paquet est bien arrivé.</p>
+    </div>
+    <div class="carte">
+      <h3>TCP : le contrôleur</h3>
+      <p>Le protocole <strong>TCP</strong> vérifie que <strong>tous les paquets sont arrivés</strong>. Celui qui reçoit envoie un accusé de réception. Si un paquet est perdu, il est renvoyé. TCP remet aussi les paquets dans l'ordre.</p>
+    </div>
+  </div>
+
+  <h2>Les limites du routage</h2>
+  <ul>
+    <li><strong>Fiable, mais sans garantie de temps :</strong> grâce à TCP, on est sûr de recevoir toutes les données, mais on ne sait pas exactement en combien de temps.</li>
+    <li><strong>Les embouteillages :</strong> si beaucoup de monde utilise le réseau en même temps, les routeurs sont surchargés et les paquets sont ralentis, voire perdus.</li>
+    <li><strong>Les pannes :</strong> si un routeur tombe en panne, les paquets peuvent souvent passer par un autre chemin. C'est une des forces d'Internet.</li>
+  </ul>
+  <div class="rappel"><p><strong>Pourquoi découper en paquets ?</strong> Si un morceau se perd, il suffit de renvoyer ce paquet-là, et pas tout le fichier. Et les paquets peuvent passer par des chemins différents, ce qui évite de bloquer une seule route.</p></div>
+  <p>Suite du voyage : <a href="web.html">le Web</a>.</p>
+</main>
+<footer><div class="contenu">Projet SNT, classe de seconde, 2026-2027. Site écrit en HTML, CSS et JavaScript. <a href="sources.html">Voir les sources</a>.</div></footer>
+</body>
+</html>

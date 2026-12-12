@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr" style="--ligne: #00838f; --sur: #ffffff">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les câbles | Comment marche Internet ?</title>
+<meta name="description" content="Fibre, Wi-Fi, 4G et câbles sous-marins : par où passent les données d'Internet.">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous" defer></script>
+<script src="3d.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="barre">
+    <a class="logo" href="index.html">Comment marche Internet ?</a>
+    <nav aria-label="Menu">
+      <a href="index.html">Accueil</a>
+      <a href="cables.html" aria-current="page">Les câbles</a>
+      <a href="adresses.html">Adresses IP</a>
+      <a href="paquets.html">Les paquets</a>
+      <a href="web.html">Le Web</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="sources.html">Sources</a>
+    </nav>
+    <button class="theme" id="theme" type="button">Mode sombre</button>
+  </div>
+</header>
+<section class="titre">
+  <div class="contenu">
+    <h1>Internet, c'est d'abord des câbles</h1>
+    <p>On dit que nos données sont « dans le nuage », mais en vrai elles passent surtout par des câbles, posés sous terre et au fond des océans.</p>
+  </div>
+</section>
+<main class="contenu">
+  <h2>Un réseau de réseaux</h2>
+  <p>Internet n'appartient à personne en particulier. C'est l'assemblage de milliers de réseaux : celui de ta box, celui de ton opérateur, ceux des universités, des entreprises, des pays… Tous ces réseaux acceptent de parler la même « langue », le protocole <strong>IP</strong>, et c'est pour ça qu'ils peuvent échanger des données.</p>
+
+  <h2>Les différents types de réseaux physiques</h2>
+  <p>Pour relier les appareils, on utilise des supports différents. Certains sont filaires, d'autres sans fil, certains sont rapides, d'autres lents ou dépassés.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Réseau</th><th>Filaire ou sans fil</th><th>Ce qui transporte l'information</th><th>Aujourd'hui</th></tr></thead>
+      <tbody>
+        <tr><td>Fibre optique</td><td>Filaire</td><td>De la lumière dans un fil de verre</td><td>Très rapide, se développe</td></tr>
+        <tr><td>ADSL (ligne de téléphone)</td><td>Filaire</td><td>Du courant électrique dans du cuivre</td><td>Plus lent, remplacé par la fibre</td></tr>
+        <tr><td>Modem « 56k »</td><td>Filaire</td><td>Du son sur la ligne de téléphone</td><td>Très lent, obsolète</td></tr>
+        <tr><td>Wi-Fi</td><td>Sans fil</td><td>Des ondes radio</td><td>Rapide, mais seulement près de la box</td></tr>
+        <tr><td>4G / 5G</td><td>Sans fil</td><td>Des ondes radio entre le téléphone et une antenne</td><td>Rapide, partout où il y a du réseau</td></tr>
+        <tr><td>Satellite</td><td>Sans fil</td><td>Des ondes vers un satellite</td><td>Utile dans les zones isolées</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="rappel"><p><strong>À retenir :</strong> Internet est <strong>indépendant du réseau physique</strong>. Que tes données passent par la fibre, le Wi-Fi ou la 4G, les règles d'Internet (TCP/IP) restent les mêmes.</p></div>
+
+  <h2>Les câbles sous-marins</h2>
+  <p>Pour aller d'un continent à l'autre, les données ne passent presque pas par les satellites. Elles traversent les océans dans des <strong>câbles posés au fond de la mer</strong>. Les satellites ne transportent qu'une toute petite partie du trafic entre les pays.</p>
+  <div class="chiffres">
+    <div class="chiffre"><b>600+</b><span>câbles sous-marins en service ou en projet (2026)</span></div>
+    <div class="chiffre"><b>1,5 million</b><span>de kilomètres de câbles en service, soit plus de 35 fois le tour de la Terre</span></div>
+    <div class="chiffre"><b>≈ 200</b><span>pannes par an en moyenne, souvent causées par des ancres de bateaux ou la pêche</span></div>
+  </div>
+
+  <div class="deux">
+    <figure class="schema">
+      <svg viewBox="0 0 520 320" role="img" aria-label="Schéma : des câbles sous-marins relient l'Europe, l'Amérique, l'Afrique et l'Asie">
+        <rect x="0" y="0" width="520" height="320" rx="10" fill="#0a5cff" opacity=".12"/>
+        <g fill="#00a05a" opacity=".85">
+          <rect x="20" y="40" width="120" height="150" rx="30"/>
+          <rect x="230" y="30" width="110" height="90" rx="26"/>
+          <rect x="250" y="150" width="90" height="140" rx="26"/>
+          <rect x="400" y="50" width="105" height="160" rx="30"/>
+        </g>
+        <g fill="none" stroke="#00838f" stroke-width="5" stroke-linecap="round">
+          <path d="M140 90 C180 70 200 70 230 75"/>
+          <path d="M140 130 C190 150 220 120 235 100"/>
+          <path d="M120 190 C160 260 220 250 250 220"/>
+          <path d="M340 70 C370 60 380 80 400 90"/>
+          <path d="M340 200 C380 220 390 190 410 170"/>
+        </g>
+        <g font-size="18" font-weight="700" text-anchor="middle">
+          <text x="80" y="120">Amérique</text>
+          <text x="285" y="80">Europe</text>
+          <text x="295" y="225">Afrique</text>
+          <text x="452" y="135">Asie</text>
+        </g>
+        <text x="190" y="300" font-size="15" text-anchor="middle">océan</text>
+      </svg>
+      <figcaption>Schéma simplifié (pas à l'échelle) : les câbles relient les continents par le fond des océans.</figcaption>
+    </figure>
+    <figure class="schema">
+      <svg viewBox="0 0 320 320" role="img" aria-label="Coupe d'un câble sous-marin : fibres optiques au centre, entourées de couches de protection">
+        <circle cx="160" cy="150" r="120" fill="#14171c"/>
+        <circle cx="160" cy="150" r="95" fill="#8a929c"/>
+        <circle cx="160" cy="150" r="65" fill="#ffb400"/>
+        <circle cx="160" cy="150" r="30" fill="#fff"/>
+        <g fill="#0a5cff"><circle cx="150" cy="142" r="6"/><circle cx="170" cy="142" r="6"/><circle cx="150" cy="160" r="6"/><circle cx="170" cy="160" r="6"/></g>
+        <text x="160" y="300" font-size="16" text-anchor="middle">Le câble fait à peu près la taille d'un tuyau d'arrosage</text>
+      </svg>
+      <figcaption>Au centre, les fibres optiques (en bleu), fines comme un cheveu. Autour, plusieurs couches protègent le câble de l'eau et des chocs.</figcaption>
+    </figure>
+  </div>
+
+  <div class="outil">
+    <h3>Ouvre un câble sous-marin en 3D</h3>
+    <p>Fais tourner le câble avec la souris ou le doigt, et clique sur une couche pour savoir à quoi elle sert.</p>
+    <div class="modele" id="cable3d" tabindex="0" role="group" aria-label="Câble sous-marin en 3D, avec ses 6 couches. Les flèches du clavier le font tourner."></div>
+    <label for="cable-ouvrir">Ouvrir le câble</label>
+    <input type="range" id="cable-ouvrir" min="0" max="100" value="100">
+    <div class="choix-3d" id="cable-choix"></div>
+    <p class="infos-3d" id="cable-infos" aria-live="polite"></p>
+    <p class="note">Modèle simplifié, pas à l'échelle : les couches exactes changent selon le câble et la profondeur.</p>
+  </div>
+
+  <div class="outil">
+    <h3>La course : câble contre satellite</h3>
+    <p>Choisis une destination au départ de Paris, puis lance la course. On compare un câble en fibre optique et un satellite géostationnaire, placé à environ 36 000 km d'altitude.</p>
+    <div class="ligne-form">
+      <div><label for="lat-dest">Destination</label><select id="lat-dest"></select></div>
+      <button class="bouton bas" id="lat-go" type="button">Lancer la course</button>
+    </div>
+    <div class="lat" id="lat-barres" aria-hidden="true"></div>
+    <p class="avis" id="lat-avis" aria-live="polite"></p>
+    <p class="note">La course est ralentie 10 fois pour qu'on puisse la voir. Calcul simplifié : distances à vol d'oiseau (le vrai câble est un peu plus long), lumière dans la fibre ≈ 200 000 km/s, ondes vers le satellite ≈ 300 000 km/s. On ne compte pas le temps passé dans les routeurs.</p>
+  </div>
+
+  <h3>Pourquoi c'est important ?</h3>
+  <p>Si un câble est coupé, le trafic passe par d'autres câbles : c'est pour ça qu'il y en a plusieurs entre les mêmes régions. Mais un pays relié par très peu de câbles peut perdre une grande partie de sa connexion en cas de panne.</p>
+  <p>Suite du voyage : <a href="adresses.html">les adresses IP</a>.</p>
+</main>
+<footer><div class="contenu">Projet SNT, classe de seconde, 2026-2027. Site écrit en HTML, CSS et JavaScript. <a href="sources.html">Voir les sources</a>.</div></footer>
+</body>
+</html>

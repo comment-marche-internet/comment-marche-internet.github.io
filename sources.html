@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr" style="--ligne: #0a5cff; --sur: #ffffff">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources | Comment marche Internet ?</title>
+<meta name="description" content="Les sources utilisées pour ce site.">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="barre">
+    <a class="logo" href="index.html">Comment marche Internet ?</a>
+    <nav aria-label="Menu">
+      <a href="index.html">Accueil</a>
+      <a href="cables.html">Les câbles</a>
+      <a href="adresses.html">Adresses IP</a>
+      <a href="paquets.html">Les paquets</a>
+      <a href="web.html">Le Web</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="sources.html" aria-current="page">Sources</a>
+    </nav>
+    <button class="theme" id="theme" type="button">Mode sombre</button>
+  </div>
+</header>
+<section class="titre">
+  <div class="contenu">
+    <h1>Sources</h1>
+    <p>Les informations et les chiffres de ce site viennent des sources suivantes, consultées en décembre 2026.</p>
+  </div>
+</section>
+<main class="contenu">
+  <h2>Programme et cours</h2>
+  <ul class="sources">
+    <li><a href="https://www.snes.edu/wp-content/uploads/snt_annexe_2e_bo.pdf">Programme officiel de SNT, classe de seconde (Bulletin officiel)</a> : thème « Internet », repères historiques (ArpaNet, Cyclades, naissance d'Internet en 1983).</li>
+    <li><a href="https://developer.mozilla.org/fr/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works">MDN Web Docs, « Comment fonctionne le Web »</a> : clients et serveurs, DNS, TCP/IP, HTTP, paquets, codes 200 et 404.</li>
+  </ul>
+  <h2>Câbles sous-marins</h2>
+  <ul class="sources">
+    <li><a href="https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions">TeleGeography, « Submarine Cable Frequently Asked Questions »</a> (en anglais) : plus de 600 câbles en service ou en projet, plus de 1,5 million de km, environ 200 pannes par an, taille du câble et des fibres, faible part des satellites.</li>
+  </ul>
+  <ul class="sources">
+    <li><a href="https://fr.wikipedia.org/wiki/C%C3%A2ble_sous-marin">Wikipédia, « Câble sous-marin »</a> : coupe d'un câble à fibres optiques, répéteurs (modèle 3D de la page Les câbles).</li>
+  </ul>
+  <h2>Histoire d'Internet et du Web</h2>
+  <ul class="sources">
+    <li><a href="https://www.internetsociety.org/fr/internet/history-internet/brief-history-internet/">Internet Society, « Un bref historique de l'Internet »</a> : premier ordinateur relié à ARPANET en 1969, passage à TCP/IP le 1er janvier 1983, invention du DNS.</li>
+    <li><a href="https://home.cern/fr/science/computing/birth-web">CERN, « La naissance du Web »</a> : invention du Web en 1989, mise dans le domaine public le 30 avril 1993.</li>
+    <li><a href="https://home.cern/science/computing/the-birth-of-the-web/short-history-web/">CERN, « A short history of the Web »</a> (en anglais) : proposition de mars 1989, premier serveur et premier navigateur fin 1990, premier site info.cern.ch.</li>
+  </ul>
+  <h2>Calculs</h2>
+  <ul class="sources">
+    <li>Nombre d'adresses IPv4 : 2<sup>32</sup> = 4 294 967 296. Nombre d'adresses IPv6 : 2<sup>128</sup>, un nombre à 39 chiffres.</li>
+    <li>Tour de la Terre : environ 40 000 km. 1 500 000 ÷ 40 000 ≈ 37, donc plus de 35 fois le tour de la Terre.</li>
+  </ul>
+  <h2>Outils utilisés</h2>
+  <ul class="sources">
+    <li><a href="https://threejs.org/">Three.js</a> : bibliothèque JavaScript libre, utilisée pour les modèles 3D.</li>
+    <li><a href="https://fonts.google.com/specimen/Figtree">Figtree</a> : police de caractères libre, fournie par Google Fonts.</li>
+    <li><a href="https://developers.cloudflare.com/1.1.1.1/">Cloudflare 1.1.1.1</a> : service DNS public, utilisé par le bouton « Demander la vraie adresse ».</li>
+  </ul>
+</main>
+<footer><div class="contenu">Projet SNT, classe de seconde, 2026-2027. Site écrit en HTML, CSS et JavaScript. <a href="sources.html">Voir les sources</a>.</div></footer>
+</body>
+</html>

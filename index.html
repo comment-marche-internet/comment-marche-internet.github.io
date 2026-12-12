@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr" style="--ligne: #0a5cff; --sur: #ffffff">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment marche Internet ?</title>
+<meta name="claude:search" content="Petit site scolaire de SNT en français, en 7 pages, qui explique comment marche Internet : câbles, adresses IP, DNS, paquets, Web. Outils interactifs : globe 3D des câbles, câble en 3D, course câble ou satellite, convertisseur IP en binaire, défi binaire, simulateur DNS, simulateur de paquets, éditeur HTML et quiz. Style plan de métro, couleurs vives.">
+<meta name="description" content="Le voyage des données sur Internet, étape par étape : câbles, adresses IP, paquets et Web.">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous" defer></script>
+<script src="3d.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="barre">
+    <a class="logo" href="index.html">Comment marche Internet ?</a>
+    <nav aria-label="Menu">
+      <a href="index.html" aria-current="page">Accueil</a>
+      <a href="cables.html">Les câbles</a>
+      <a href="adresses.html">Adresses IP</a>
+      <a href="paquets.html">Les paquets</a>
+      <a href="web.html">Le Web</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="sources.html">Sources</a>
+    </nav>
+    <button class="theme" id="theme" type="button">Mode sombre</button>
+  </div>
+</header>
+<section class="titre">
+  <div class="contenu">
+    <h1>Comment marche Internet ?</h1>
+    <p>Quand tu ouvres une vidéo ou un site, des informations traversent parfois la planète en une fraction de seconde. Ce site explique ce voyage, étape par étape : les câbles, les adresses IP, les paquets et le Web.</p>
+  </div>
+</section>
+<main class="contenu">
+  <figure class="schema">
+    <svg viewBox="0 0 1000 300" role="img" aria-label="Le voyage d'une page web : du téléphone à la box, aux routeurs, au câble sous-marin, jusqu'au serveur du site">
+      <path d="M60 200 H250 L330 120 H640 L720 200 H940" fill="none" stroke="#0a5cff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M440 120 H560" stroke="#00838f" stroke-width="16"/>
+      <g fill="#fff" stroke="#14171c" stroke-width="6">
+        <circle cx="60" cy="200" r="20"/><circle cx="250" cy="200" r="20"/>
+        <circle cx="400" cy="120" r="20"/><circle cx="560" cy="120" r="20"/>
+        <circle cx="720" cy="200" r="20"/><circle cx="940" cy="200" r="20"/>
+      </g>
+      <g font-size="20" font-weight="700" text-anchor="middle">
+        <text x="72" y="250">Ton téléphone</text>
+        <text x="250" y="250">La box / l'antenne</text>
+        <text x="400" y="80">Routeurs</text>
+        <text x="560" y="80">Câble sous-marin</text>
+        <text x="720" y="250">Routeurs</text>
+        <text x="925" y="250">Serveur du site</text>
+      </g>
+      <g font-size="16" text-anchor="middle" opacity=".75">
+        <text x="60" y="274">adresse IP</text>
+        <text x="400" y="168">aiguillent les paquets</text>
+        <text x="925" y="274">envoie la page</text>
+      </g>
+    </svg>
+    <figcaption>Le chemin simplifié d'une page web : chaque point est une « station » du voyage.</figcaption>
+  </figure>
+
+  <h2>Internet et le Web, ce n'est pas pareil</h2>
+  <div class="deux">
+    <div class="carte">
+      <h3>Internet = le réseau</h3>
+      <p>Internet est un <strong>réseau de réseaux</strong> : des milliards d'appareils (ordinateurs, téléphones, serveurs) reliés entre eux par des câbles, des ondes et des routeurs. Il transporte des données grâce aux protocoles <strong>TCP/IP</strong>.</p>
+    </div>
+    <div class="carte">
+      <h3>Le Web = un service qui utilise Internet</h3>
+      <p>Le Web (World Wide Web), ce sont les <strong>pages et sites</strong> qu'on consulte avec un navigateur. Il utilise Internet, comme le font aussi les e-mails, les jeux en ligne ou les messageries.</p>
+    </div>
+  </div>
+  <div class="rappel"><p><strong>Pour retenir :</strong> Internet, c'est la route. Le Web, c'est un des véhicules qui roulent dessus.</p></div>
+
+  <h2>Le voyage en 4 étapes</h2>
+  <ol class="etapes">
+    <li><a href="cables.html" style="--c:#00838f"><strong>1. Les câbles</strong><span>Fibre, Wi-Fi, 4G et câbles au fond des océans.</span></a></li>
+    <li><a href="adresses.html" style="--c:#00a05a"><strong>2. Les adresses IP</strong><span>Chaque appareil a une adresse, et le DNS sert d'annuaire.</span></a></li>
+    <li><a href="paquets.html" style="--c:#ffb400"><strong>3. Les paquets</strong><span>Les données voyagent en petits morceaux, aiguillés par des routeurs.</span></a></li>
+    <li><a href="web.html" style="--c:#e6261f"><strong>4. Le Web</strong><span>URL, HTTP et HTML : comment une page arrive dans ton navigateur.</span></a></li>
+  </ol>
+  <p>À la fin, teste-toi avec le <a href="quiz.html">quiz</a>.</p>
+
+  <h2>Le globe des câbles sous-marins en 3D</h2>
+  <div class="outil">
+    <p>Fais tourner la Terre avec la souris ou le doigt, ou choisis un câble. Les points blancs sont les paquets de données, qui circulent dans les deux sens.</p>
+    <div class="modele" id="globe" tabindex="0" role="group" aria-label="Globe terrestre en 3D avec 7 câbles sous-marins. Les flèches du clavier le font tourner."></div>
+    <div class="choix-3d" id="globe-choix"></div>
+    <p class="infos-3d" id="globe-infos" aria-live="polite">Choisis un câble pour voir sa longueur et le temps que met la lumière pour le parcourir.</p>
+    <p class="note">Modèle simplifié : il existe plus de 600 câbles, les côtes sont approximatives et les tracés ne sont pas exacts.</p>
+  </div>
+
+  <h2>Quelques dates</h2>
+  <ul class="frise">
+    <li><b>1969</b>Aux États-Unis, les premiers ordinateurs sont reliés au réseau ARPANET.</li>
+    <li><b>1971</b>En France, le réseau Cyclades est lancé.</li>
+    <li><b>1er janvier 1983</b>ARPANET passe au protocole TCP/IP : c'est la naissance d'Internet.</li>
+    <li><b>1989</b>Tim Berners-Lee invente le Web au CERN, près de Genève.</li>
+    <li><b>Fin 1990</b>Le premier serveur web et le premier navigateur fonctionnent au CERN. Le premier site s'appelle info.cern.ch.</li>
+    <li><b>30 avril 1993</b>Le CERN met le Web dans le domaine public : tout le monde peut l'utiliser gratuitement.</li>
+  </ul>
+  <p>Les sources de ces dates sont sur la page <a href="sources.html">Sources</a>.</p>
+</main>
+<footer><div class="contenu">Projet SNT, classe de seconde, 2026-2027. Site écrit en HTML, CSS et JavaScript. <a href="sources.html">Voir les sources</a>.</div></footer>
+</body>
+</html>

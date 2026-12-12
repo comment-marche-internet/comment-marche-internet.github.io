@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr" style="--ligne: #0a5cff; --sur: #ffffff">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz | Comment marche Internet ?</title>
+<meta name="description" content="8 questions pour vérifier ce que tu as compris d'Internet.">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="barre">
+    <a class="logo" href="index.html">Comment marche Internet ?</a>
+    <nav aria-label="Menu">
+      <a href="index.html">Accueil</a>
+      <a href="cables.html">Les câbles</a>
+      <a href="adresses.html">Adresses IP</a>
+      <a href="paquets.html">Les paquets</a>
+      <a href="web.html">Le Web</a>
+      <a href="quiz.html" aria-current="page">Quiz</a>
+      <a href="sources.html">Sources</a>
+    </nav>
+    <button class="theme" id="theme" type="button">Mode sombre</button>
+  </div>
+</header>
+<section class="titre">
+  <div class="contenu">
+    <h1>Quiz : as-tu compris Internet ?</h1>
+    <p>8 questions pour vérifier ce que tu as retenu. Les questions et les réponses changent d'ordre à chaque partie.</p>
+  </div>
+</section>
+<main class="contenu">
+  <div class="progression" aria-hidden="true"><div id="barre"></div></div>
+  <p id="avancement" style="color:var(--muted);margin:0"></p>
+  <div id="quiz-zone"></div>
+  <p class="score" id="score" aria-live="polite"></p>
+  <button class="bouton" id="recommencer" type="button">Recommencer le quiz</button>
+</main>
+<footer><div class="contenu">Projet SNT, classe de seconde, 2026-2027. Site écrit en HTML, CSS et JavaScript. <a href="sources.html">Voir les sources</a>.</div></footer>
+</body>
+</html>
